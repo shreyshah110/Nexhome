@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Register</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .login-bg {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 2rem;
+    }
+    .login-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22; pointer-events: none;
+      animation: orb-float 8s ease-in-out infinite alternate;
+    }
+    .login-orb.o1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -150px; }
+    .login-orb.o2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; animation-delay: 2s; }
+    .login-orb.o3 { width: 250px; height: 250px; background: var(--accent3); top: 50%; left: 50%; animation-delay: 4s; }
+    @keyframes orb-float { from { transform: translate(0,0); } to { transform: translate(30px, 20px); } }
+    .login-card {
+      position: relative; z-index: 1;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2.5rem 2.5rem;
+      width: 100%; max-width: 460px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+    }
+    .login-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.75rem; font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; }
+    .login-brand .brand-icon { color: var(--accent); font-size: 1.6rem; }
+    .login-title { font-family: var(--font-head); font-size: 1.55rem; font-weight: 800; text-align: center; margin-bottom: 0.4rem; }
+    .login-sub { font-size: 0.88rem; color: var(--text2); text-align: center; margin-bottom: 2rem; }
+    .login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 0.9rem; pointer-events: none; }
+    .input-wrap input {
+      width: 100%; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.8rem 1rem 0.8rem 2.75rem;
+      color: var(--text); font-size: 0.92rem; outline: none; transition: var(--transition);
+    }
+    .input-wrap input::placeholder { color: var(--text3); }
+    .input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,140,255,0.12); }
+    .btn-login { width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.95rem; font-weight: 700; border: none; cursor: pointer; transition: var(--transition); font-family: var(--font-body); display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .btn-login:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(79,140,255,0.3); }
+    .login-footer-txt { text-align: center; font-size: 0.8rem; color: var(--text3); margin-top: 1.25rem; }
+    .login-footer-txt a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .login-footer-txt a:hover { text-decoration: underline; }
+    .login-page-footer { text-align: center; color: var(--text3); font-size: 0.78rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+<div class="login-bg">
+  <div class="login-orb o1"></div>
+  <div class="login-orb o2"></div>
+  <div class="login-orb o3"></div>
+
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+      <span class="brand-name">NexHome</span>
+    </div>
+    <h1 class="login-title">Create your account</h1>
+    <p class="login-sub">Register to manage your smart home from anywhere.</p>
+
+    <div class="login-form">
+      <div class="input-wrap">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" id="registerEmail" placeholder="Email address" autocomplete="email"/>
+      </div>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="registerPassword" placeholder="Password" autocomplete="new-password"/>
+      </div>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="registerConfirm" placeholder="Confirm password" autocomplete="new-password"/>
+      </div>
+      <button class="btn-login" id="registerBtn"><i class="fa-solid fa-user-plus"></i> Register</button>
+    </div>
+
+    <p class="login-footer-txt">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+</div>
+<p class="login-page-footer">Made by Shrey Shah</p>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function showToast(msg, duration = 2600) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  function loadRegisteredUsers() {
+    try { return JSON.parse(localStorage.getItem('nexhome_users') || '[]'); } catch (e) { return []; }
+  }
+
+  function saveRegisteredUsers(users) {
+    localStorage.setItem('nexhome_users', JSON.stringify(users));
+  }
+
+  document.getElementById('registerBtn').addEventListener('click', () => {
+    const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('registerPassword').value;
+    const confirm = document.getElementById('registerConfirm').value;
+
+    if (!email || !pass || !confirm) {
+      showToast('Please complete all fields.');
+      return;
+    }
+    if (pass !== confirm) {
+      showToast('Passwords do not match.');
+      return;
+    }
+
+    const users = loadRegisteredUsers();
+    if (users.some(u => u.email === email)) {
+      showToast('That email is already registered.');
+      return;
+    }
+
+    users.push({ email, password: pass, name: email.split('@')[0], initials: email[0].toUpperCase() });
+    saveRegisteredUsers(users);
+    sessionStorage.setItem('registrationSuccess', 'true');
+    showToast('✅ Registration successful. Redirecting to login...');
+    setTimeout(() => { window.location.href = 'login.html'; }, 900);
+  });
+</script>
+</body>
+</html>

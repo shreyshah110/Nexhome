@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Energy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+    <span class="brand-name">NexHome</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"    class="nav-link">Dashboard</a></li>
+    <li><a href="rooms.html"    class="nav-link">Rooms</a></li>
+    <li><a href="devices.html"  class="nav-link">Devices</a></li>
+    <li><a href="energy.html"   class="nav-link active">Energy</a></li>
+    <li><a href="security.html" class="nav-link">Security</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-notif" id="notifBtn" title="Notifications">
+      <i class="fa-regular fa-bell"></i><span class="notif-badge">3</span>
+    </button>
+    <div class="user-avatar" title="Profile">JD</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mob-link">Dashboard</a>
+  <a href="rooms.html" class="mob-link">Rooms</a>
+  <a href="devices.html" class="mob-link">Devices</a>
+  <a href="energy.html" class="mob-link active">Energy</a>
+  <a href="security.html" class="mob-link">Security</a>
+</div>
+
+<div class="page-main">
+  <div class="page-hero">
+    <div class="page-hero-orb" style="background:var(--accent3);"></div>
+    <div class="container page-hero-content">
+      <p class="page-hero-label">Analytics</p>
+      <h1 class="page-hero-title">Energy Usage</h1>
+      <p class="page-hero-sub">Real-time power consumption — updates live as you toggle devices.</p>
+    </div>
+  </div>
+
+  <!-- LIVE STATS STRIP -->
+  <section class="section" style="padding:2.5rem 0">
+    <div class="container">
+      <div class="energy-live-strip">
+        <div class="els-card">
+          <i class="fa-solid fa-circle-bolt" style="color:var(--accent)"></i>
+          <div><p class="els-val" id="liveWeekTotal">—</p><p class="els-label">kWh this week</p></div>
+        </div>
+        <div class="els-card highlight-card">
+          <i class="fa-solid fa-arrow-trend-down" style="color:var(--accent3)"></i>
+          <div><p class="els-val" id="liveSavingPct">—</p><p class="els-label">vs last week</p></div>
+        </div>
+        <div class="els-card">
+          <i class="fa-solid fa-microchip" style="color:var(--accent2)"></i>
+          <div><p class="els-val" id="liveActiveCount">—</p><p class="els-label">devices active</p></div>
+        </div>
+        <div class="els-card">
+          <i class="fa-solid fa-indian-rupee-sign" style="color:#ffc832"></i>
+          <div><p class="els-val" id="liveCost">—</p><p class="els-label">est. weekly cost</p></div>
+        </div>
+        <div class="els-card">
+          <i class="fa-solid fa-bolt" style="color:var(--accent2)"></i>
+          <div><p class="els-val" id="livePeak">—</p><p class="els-label">peak draw (kW)</p></div>
+        </div>
+        <div class="els-card">
+          <i class="fa-solid fa-leaf" style="color:var(--accent3)"></i>
+          <div>
+            <p class="els-val eco-toggle-val" id="ecoModeLabel">Eco On</p>
+            <p class="els-label"><button class="eco-toggle-btn" id="ecoToggle">Toggle Eco</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section class="section section-dark" style="padding-top:0">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">This Week</p><h2 class="section-title">Daily Consumption</h2></div>
+        <div class="chart-week-selector">
+          <button class="cw-btn active" data-week="this">This Week</button>
+          <button class="cw-btn" data-week="last">Last Week</button>
+          <button class="cw-btn" data-week="avg">4-Week Avg</button>
+        </div>
+      </div>
+      <div class="energy-layout">
+        <div class="energy-chart-wrap">
+          <p class="chart-title" id="chartTitle">Daily kWh — This Week</p>
+          <div class="bar-chart" id="barChart"></div>
+          <div class="bar-labels" id="barLabels"></div>
+          <div class="chart-legend">
+            <span class="cl-dot" style="background:linear-gradient(var(--accent),var(--accent2))"></span>Days
+            <span class="cl-dot today-dot"></span>Today
+          </div>
+        </div>
+        <div class="energy-info" id="energyInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREAKDOWN (device-linked) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Breakdown</p><h2 class="section-title">By Category</h2></div>
+        <div class="eco-badge" id="ecoBadge"><i class="fa-solid fa-leaf"></i> Eco Mode Active</div>
+      </div>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+    </div>
+  </section>
+
+  <!-- LIVE DEVICE TOGGLES (energy-aware) -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Real-time Control</p><h2 class="section-title">Toggle Devices</h2></div>
+        <p style="font-size:.82rem;color:var(--text2)">Stats update live as you toggle</p>
+      </div>
+      <div class="devices-grid" id="energyDevicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="section-label">Insights</p><h2 class="section-title">Saving Tips</h2></div></div>
+      <div class="tips-grid">
+        <div class="tip-card"><div class="tip-icon"><i class="fa-solid fa-moon"></i></div><h4>Night Schedule</h4><p>Set lights and AC to auto-off after midnight to save up to 18% energy overnight.</p></div>
+        <div class="tip-card"><div class="tip-icon ti-green"><i class="fa-solid fa-sun"></i></div><h4>Peak Hours</h4><p>Avoid running high-draw appliances between 3–6 PM when grid prices are at their peak.</p></div>
+        <div class="tip-card"><div class="tip-icon ti-yellow"><i class="fa-solid fa-temperature-arrow-down"></i></div><h4>Thermostat</h4><p>Lowering your AC setpoint by 1°C can reduce climate energy use by up to 7%.</p></div>
+        <div class="tip-card"><div class="tip-icon ti-purple"><i class="fa-solid fa-plug-circle-xmark"></i></div><h4>Standby Power</h4><p>Devices left on standby account for up to 10% of total consumption. Turn them off.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="nav-brand"><span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span><span class="brand-name">NexHome</span></div>
+    <p class="footer-copy">© 2025 NexHome. Smart Living Platform.</p>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a></div>
+  </div>
+</footer>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header"><p>Notifications</p><button id="closeNotif"><i class="fa-solid fa-xmark"></i></button></div>
+  <ul class="notif-list">
+    <li><i class="fa-solid fa-triangle-exclamation notif-warn"></i> Living Room AC reached 26°C</li>
+    <li><i class="fa-solid fa-bolt notif-info"></i> Energy peak detected — 3:00 PM</li>
+    <li><i class="fa-solid fa-door-open notif-ok"></i> Front door opened at 6:32 PM</li>
+  </ul>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+.energy-live-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1rem}
+.els-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;display:flex;align-items:center;gap:.85rem;transition:var(--transition)}
+.els-card:hover{transform:translateY(-2px);border-color:rgba(79,140,255,.3)}
+.els-card.highlight-card{border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.04)}
+.els-card i{font-size:1.5rem;flex-shrink:0}
+.els-val{font-family:var(--font-head);font-size:1.3rem;font-weight:800;transition:color .3s}
+.els-label{font-size:.72rem;color:var(--text2);margin-top:2px}
+.eco-toggle-btn{font-size:.72rem;color:var(--accent3);font-weight:600;background:none;border:none;cursor:pointer;text-decoration:underline}
+.eco-toggle-val{color:var(--accent3)}
+.eco-toggle-val.eco-off{color:var(--text3)}
+@media(max-width:600px){.energy-live-strip{grid-template-columns:1fr 1fr}}
+</style>
+
+<script src="shared.js"></script>
+<script>
+// Per-device wattage for live power draw calculations
+const DEVICE_WATTS = {
+  lighting: 12, climate: 1800, security: 8, entertainment: 150, appliances: 900
+};
+
+const CATEGORY_ENERGY_BASE = {
+  lighting:      { kwh: 4.2,  color: '#ffc832' },
+  climate:       { kwh: 6.8,  color: 'var(--accent)' },
+  security:      { kwh: 1.2,  color: 'var(--accent2)' },
+  entertainment: { kwh: 2.4,  color: 'var(--warn)' },
+  appliances:    { kwh: 2.2,  color: 'var(--accent3)' },
+};
+
+const WEEK_DATA = {
+  this: [{day:'Mon',kwh:2.1},{day:'Tue',kwh:2.8},{day:'Wed',kwh:2.4},{day:'Thu',kwh:3.2},{day:'Fri',kwh:2.0},{day:'Sat',kwh:1.9},{day:'Sun',kwh:2.4}],
+  last: [{day:'Mon',kwh:2.5},{day:'Tue',kwh:3.1},{day:'Wed',kwh:2.9},{day:'Thu',kwh:3.6},{day:'Fri',kwh:2.3},{day:'Sat',kwh:2.5},{day:'Sun',kwh:2.2}],
+  avg:  [{day:'Mon',kwh:2.3},{day:'Tue',kwh:2.9},{day:'Wed',kwh:2.6},{day:'Thu',kwh:3.4},{day:'Fri',kwh:2.1},{day:'Sat',kwh:2.1},{day:'Sun',kwh:2.3}],
+};
+
+let activeWeek = 'this';
+let ecoMode = true;
+
+function getWeekTotal(week) { return WEEK_DATA[week].reduce((s,d)=>s+d.kwh,0); }
+
+// Compute live kWh as function of active devices
+function getLiveWeekTotal() {
+  const base = getWeekTotal('this');
+  const activeRatio = devices.filter(d=>d.on).length / Math.max(devices.length, 1);
+  const raw = base * (0.4 + 0.6 * activeRatio);
+  return ecoMode ? raw * 0.91 : raw;
+}
+
+// Compute peak draw in kW from active devices
+function getPeakDraw() {
+  const watts = devices.filter(d=>d.on).reduce((s,d) => s + (DEVICE_WATTS[d.category]||50), 0);
+  return (watts / 1000).toFixed(2);
+}
+
+function updateLiveStrip() {
+  const total    = getLiveWeekTotal();
+  const lastTotal = getWeekTotal('last');
+  const pct      = ((total - lastTotal) / lastTotal * 100).toFixed(0);
+  const sign     = pct < 0 ? '' : '+';
+  const active   = getActiveCount();
+  const settings = loadSettings();
+  const rate     = settings.tempUnit === 'F' ? 10 : 8; // ₹ per kWh rough
+
+  document.getElementById('liveWeekTotal').textContent  = total.toFixed(1);
+  document.getElementById('liveSavingPct').textContent  = sign + pct + '%';
+  document.getElementById('liveActiveCount').textContent = active;
+  document.getElementById('liveCost').textContent        = '₹' + (total * rate).toFixed(0);
+  document.getElementById('livePeak').textContent        = getPeakDraw();
+
+  const savEl = document.getElementById('liveSavingPct');
+  if (pct < 0) { savEl.style.color = 'var(--accent3)'; document.querySelector('.highlight-card i').className='fa-solid fa-arrow-trend-down'; }
+  else { savEl.style.color = 'var(--warn)'; document.querySelector('.highlight-card i').className='fa-solid fa-arrow-trend-up'; }
+  savEl.closest('.els-card').style.borderColor = pct < 0 ? 'rgba(0,229,160,.3)' : 'rgba(255,107,53,.3)';
+
+  const lbl = document.getElementById('ecoModeLabel');
+  lbl.textContent = ecoMode ? 'Eco On' : 'Eco Off';
+  lbl.className   = 'els-val eco-toggle-val' + (ecoMode ? '' : ' eco-off');
+
+  const badge = document.getElementById('ecoBadge');
+  badge.innerHTML = ecoMode ? '<i class="fa-solid fa-leaf"></i> Eco Mode Active' : '<i class="fa-solid fa-plug"></i> Eco Mode Off';
+  badge.className = 'eco-badge' + (ecoMode ? '' : ' eco-off');
+}
+
+function renderEnergyChart(week) {
+  const chart    = document.getElementById('barChart');
+  const labelsEl = document.getElementById('barLabels');
+  const data     = WEEK_DATA[week].map((d,i) => {
+    // For 'this' week Sunday (today), scale by active devices
+    if (week === 'this' && i === 6) {
+      const ratio = devices.filter(d=>d.on).length / Math.max(devices.length,1);
+      return { ...d, kwh: +(d.kwh * (0.4 + 0.6 * ratio) * (ecoMode ? 0.91 : 1)).toFixed(2) };
+    }
+    return d;
+  });
+  const max = Math.max(...data.map(d=>d.kwh));
+  chart.innerHTML = ''; labelsEl.innerHTML = '';
+  data.forEach((entry, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (i === 6 && week === 'this' ? ' today' : '');
+    bar.style.height = `${(entry.kwh / max) * 100}%`;
+    bar.style.animationDelay = `${i * 0.08}s`;
+    bar.title = `${entry.day}: ${entry.kwh} kWh`;
+    chart.appendChild(bar);
+    const lbl = document.createElement('span');
+    lbl.textContent = entry.day;
+    labelsEl.appendChild(lbl);
+  });
+  const labels = { this: 'This Week', last: 'Last Week', avg: '4-Week Average' };
+  document.getElementById('chartTitle').textContent = `Daily kWh — ${labels[week]}`;
+  const total    = data.reduce((s,d)=>s+d.kwh, 0);
+  const prevTotal = getWeekTotal('last');
+  const change   = week === 'this' ? ((total - prevTotal) / prevTotal * 100).toFixed(0) : null;
+  document.getElementById('energyInfo').innerHTML = `
+    <div class="energy-card"><i class="fa-solid fa-circle-bolt energy-icon"></i><div><p class="energy-num">${total.toFixed(1)}</p><p class="energy-desc">kWh total</p></div></div>
+    ${change !== null ? `<div class="energy-card highlight"><i class="fa-solid fa-arrow-trend-${change<0?'down':'up'} energy-icon"></i><div><p class="energy-num">${Math.abs(change)}%</p><p class="energy-desc">${change<0?'less':'more'} vs last week</p></div></div>` : ''}
+    <div class="energy-card"><i class="fa-solid fa-indian-rupee-sign energy-icon" style="color:#ffc832"></i><div><p class="energy-num">₹${(total*8).toFixed(0)}</p><p class="energy-desc">estimated cost</p></div></div>
+    <div class="energy-card"><i class="fa-solid fa-clock energy-icon" style="color:var(--accent3)"></i><div><p class="energy-num">${(total/7).toFixed(2)}</p><p class="energy-desc">avg kWh / day</p></div></div>
+    <div class="energy-card"><i class="fa-solid fa-bolt energy-icon" style="color:var(--accent2)"></i><div><p class="energy-num">${getPeakDraw()} kW</p><p class="energy-desc">peak draw now</p></div></div>
+  `;
+}
+
+function renderBreakdown() {
+  const grid  = document.getElementById('breakdownGrid');
+  const total = Object.values(CATEGORY_ENERGY_BASE).reduce((s,v)=>s+v.kwh, 0);
+  grid.innerHTML = '';
+  Object.entries(CATEGORY_ENERGY_BASE).forEach(([cat, data]) => {
+    const devCount = devices.filter(d => d.category === cat && d.on).length;
+    const allCount = devices.filter(d => d.category === cat).length;
+    const ratio    = allCount > 0 ? devCount / allCount : 0;
+    const scaled   = (data.kwh * (0.25 + 0.75 * ratio) * (ecoMode ? 0.91 : 1)).toFixed(1);
+    const pct      = Math.round((data.kwh / total) * 100);
+    const card     = document.createElement('div');
+    card.className = 'breakdown-card';
+    card.innerHTML = `
+      <div class="breakdown-cat">${capitalize(cat)}</div>
+      <div class="breakdown-kwh">${scaled} <span style="font-size:.85rem;font-weight:400;color:var(--text2)">kWh</span></div>
+      <div class="breakdown-bar-wrap"><div class="breakdown-bar-fill" style="width:${Math.round(ratio*100)}%;background:${data.color}"></div></div>
+      <div class="breakdown-devices">${devCount}/${allCount} active · ${Math.round(ratio*100)}% load · ${pct}% of home</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderDeviceToggles() {
+  const grid = document.getElementById('energyDevicesGrid');
+  grid.innerHTML = '';
+  devices.forEach(device => {
+    const icon  = ICON_MAP[device.category] || 'fa-solid fa-circle-nodes';
+    const watts = DEVICE_WATTS[device.category] || 50;
+    const card  = document.createElement('div');
+    card.className = `device-card${device.on ? ' active-card' : ''}`;
+    card.innerHTML = `
+      <div class="device-top">
+        <div class="device-icon-wrap icon-${device.category}"><i class="${icon}"></i></div>
+        <span style="font-size:.7rem;color:var(--text3);font-weight:600">${device.on ? watts + 'W' : '—'}</span>
+      </div>
+      <div class="device-name">${escHtml(device.name)}</div>
+      <div class="device-room"><i class="fa-solid fa-location-dot" style="font-size:.7rem;margin-right:4px"></i>${device.room}</div>
+      <div class="device-bottom">
+        <span class="device-status ${device.on ? 'status-on' : 'status-off'}">${device.on ? '● Online' : '○ Offline'}</span>
+        <label class="switch"><input type="checkbox" class="device-toggle" data-id="${device.id}" ${device.on ? 'checked' : ''}/><span class="slider"></span></label>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.device-toggle').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const d = devices.find(x => x.id === Number(chk.dataset.id));
+      if (!d) return;
+      d.on = !d.on;
+      saveDevices(devices);
+      renderAll();
+      showToast(`${d.name} ${d.on ? 'ON' : 'OFF'} — energy updated`);
+    });
+  });
+}
+
+function renderAll() {
+  renderDeviceToggles();
+  renderBreakdown();
+  updateLiveStrip();
+  renderEnergyChart(activeWeek);
+}
+
+document.querySelectorAll('.cw-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cw-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeWeek = btn.dataset.week;
+    renderEnergyChart(activeWeek);
+  });
+});
+
+document.getElementById('ecoToggle').addEventListener('click', () => {
+  ecoMode = !ecoMode;
+  renderAll();
+  showToast(ecoMode ? '🌿 Eco Mode enabled' : '⚡ Eco Mode disabled');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initNotif();
+  devices = loadDevices();
+  renderAll();
+});
+</script>
+</body>
+</html>

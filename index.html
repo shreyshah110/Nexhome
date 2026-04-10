@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+    <span class="brand-name">NexHome</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"    class="nav-link active">Dashboard</a></li>
+    <li><a href="rooms.html"    class="nav-link">Rooms</a></li>
+    <li><a href="devices.html"  class="nav-link">Devices</a></li>
+    <li><a href="energy.html"   class="nav-link">Energy</a></li>
+    <li><a href="security.html" class="nav-link">Security</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-notif" id="notifBtn" title="Notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="user-avatar" title="Profile">JD</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    class="mob-link active">Dashboard</a>
+  <a href="rooms.html"    class="mob-link">Rooms</a>
+  <a href="devices.html"  class="mob-link">Devices</a>
+  <a href="energy.html"   class="mob-link">Energy</a>
+  <a href="security.html" class="mob-link">Security</a>
+</div>
+
+<!-- HERO -->
+<div class="page-main">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-greeting">Good Evening, James 👋</p>
+      <h1 class="hero-title">Your Home,<br/><span class="accent">Intelligent.</span></h1>
+      <p class="hero-sub">Monitor and control every device from one place. Smart living, simplified.</p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <i class="fa-solid fa-bolt stat-icon"></i>
+          <div>
+            <p class="stat-val">2.4 <span>kWh</span></p>
+            <p class="stat-label">Today's Usage</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-microchip stat-icon"></i>
+          <div>
+            <p class="stat-val" id="activeCount">— <span>on</span></p>
+            <p class="stat-label">Active Devices</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-temperature-half stat-icon"></i>
+          <div>
+            <p class="stat-val">22°<span>C</span></p>
+            <p class="stat-label">Avg. Temperature</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-shield-halved stat-icon"></i>
+          <div>
+            <p class="stat-val">Safe <span></span></p>
+            <p class="stat-label">Security Status</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="house-card">
+        <div class="house-top"><i class="fa-solid fa-house-chimney"></i></div>
+        <div class="house-stats">
+          <div class="hs-row"><i class="fa-solid fa-wifi"></i> Connected</div>
+          <div class="hs-row"><i class="fa-solid fa-lock"></i> Secured</div>
+          <div class="hs-row"><i class="fa-solid fa-leaf"></i> Eco Mode On</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK NAV CARDS -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Navigate</p>
+          <h2 class="section-title">Quick Access</h2>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <a href="rooms.html" class="quick-card">
+          <div class="quick-icon qi-rooms"><i class="fa-solid fa-door-open"></i></div>
+          <div class="quick-info">
+            <p class="quick-name">Rooms</p>
+            <p class="quick-desc">View all 6 spaces</p>
+          </div>
+          <i class="fa-solid fa-chevron-right quick-arrow"></i>
+        </a>
+        <a href="devices.html" class="quick-card">
+          <div class="quick-icon qi-devices"><i class="fa-solid fa-microchip"></i></div>
+          <div class="quick-info">
+            <p class="quick-name">Devices</p>
+            <p class="quick-desc" id="devCount">12 devices</p>
+          </div>
+          <i class="fa-solid fa-chevron-right quick-arrow"></i>
+        </a>
+        <a href="energy.html" class="quick-card">
+          <div class="quick-icon qi-energy"><i class="fa-solid fa-bolt"></i></div>
+          <div class="quick-info">
+            <p class="quick-name">Energy</p>
+            <p class="quick-desc">16.8 kWh this week</p>
+          </div>
+          <i class="fa-solid fa-chevron-right quick-arrow"></i>
+        </a>
+        <a href="security.html" class="quick-card">
+          <div class="quick-icon qi-security"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="quick-info">
+            <p class="quick-name">Security</p>
+            <p class="quick-desc">All clear</p>
+          </div>
+          <i class="fa-solid fa-chevron-right quick-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+      <span class="brand-name">NexHome</span>
+    </div>
+    <p class="footer-copy">© 2025 NexHome. Smart Living Platform.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <p>Notifications</p>
+    <button id="closeNotif"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <ul class="notif-list">
+    <li><i class="fa-solid fa-triangle-exclamation notif-warn"></i> Living Room AC reached 26°C</li>
+    <li><i class="fa-solid fa-bolt notif-info"></i> Energy peak detected — 3:00 PM</li>
+    <li><i class="fa-solid fa-door-open notif-ok"></i> Front door opened at 6:32 PM</li>
+  </ul>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<style>
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+.quick-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; transition: var(--transition);
+}
+.quick-card:hover { border-color: rgba(79,140,255,0.4); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.quick-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.qi-rooms   { background: rgba(0,229,160,0.12); color: var(--accent3); }
+.qi-devices { background: rgba(79,140,255,0.12); color: var(--accent); }
+.qi-energy  { background: rgba(255,200,50,0.12); color: #ffc832; }
+.qi-security{ background: rgba(124,92,252,0.12); color: var(--accent2); }
+.quick-info { flex: 1; }
+.quick-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.quick-desc { font-size: 0.78rem; color: var(--text2); }
+.quick-arrow { color: var(--text3); font-size: 0.8rem; }
+</style>
+
+<script src="shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initNotif();
+  devices = loadDevices();
+  document.getElementById('activeCount').innerHTML = `${getActiveCount()} <span>on</span>`;
+  document.getElementById('devCount').textContent = `${devices.length} devices`;
+});
+</script>
+</body>
+</html>

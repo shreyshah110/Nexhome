@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Rooms</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+    <span class="brand-name">NexHome</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"    class="nav-link">Dashboard</a></li>
+    <li><a href="rooms.html"    class="nav-link active">Rooms</a></li>
+    <li><a href="devices.html"  class="nav-link">Devices</a></li>
+    <li><a href="energy.html"   class="nav-link">Energy</a></li>
+    <li><a href="security.html" class="nav-link">Security</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-notif" id="notifBtn" title="Notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="user-avatar" title="Profile">JD</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    class="mob-link">Dashboard</a>
+  <a href="rooms.html"    class="mob-link active">Rooms</a>
+  <a href="devices.html"  class="mob-link">Devices</a>
+  <a href="energy.html"   class="mob-link">Energy</a>
+  <a href="security.html" class="mob-link">Security</a>
+</div>
+
+<div class="page-main">
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-orb"></div>
+    <div class="container page-hero-content">
+      <p class="page-hero-label">Your Spaces</p>
+      <h1 class="page-hero-title">Rooms Overview</h1>
+      <p class="page-hero-sub">Browse each room and see what's active.</p>
+    </div>
+  </div>
+
+  <!-- ROOMS SECTION -->
+  <section class="section">
+    <div class="container">
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ROOM DETAIL (shown when clicking a room) -->
+  <section class="section section-dark" id="roomDetail" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label" id="detailLabel">Devices in</p>
+          <h2 class="section-title" id="detailTitle">Room</h2>
+        </div>
+        <button class="btn-cancel" id="closeDetail" style="display:flex;align-items:center;gap:.4rem;">
+          <i class="fa-solid fa-xmark"></i> Close
+        </button>
+      </div>
+      <div class="devices-grid" id="detailGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+      <span class="brand-name">NexHome</span>
+    </div>
+    <p class="footer-copy">© 2025 NexHome. Smart Living Platform.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <p>Notifications</p>
+    <button id="closeNotif"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <ul class="notif-list">
+    <li><i class="fa-solid fa-triangle-exclamation notif-warn"></i> Living Room AC reached 26°C</li>
+    <li><i class="fa-solid fa-bolt notif-info"></i> Energy peak detected — 3:00 PM</li>
+    <li><i class="fa-solid fa-door-open notif-ok"></i> Front door opened at 6:32 PM</li>
+  </ul>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+function renderRooms() {
+  const grid = document.getElementById('roomsGrid');
+  grid.innerHTML = '';
+  ROOMS_DATA.forEach(room => {
+    const roomDevices = devices.filter(d => d.room === room.name);
+    const activeCount = roomDevices.filter(d => d.on).length;
+    const tags = [...new Set(roomDevices.map(d => d.category))]
+      .map(cat => `<span class="room-tag">${capitalize(cat)}</span>`).join('');
+    const card = document.createElement('div');
+    card.className = 'room-card';
+    card.innerHTML = `
+      <div class="room-icon">${room.icon}</div>
+      <div class="room-name">${room.name}</div>
+      <div class="room-info">${roomDevices.length} device${roomDevices.length !== 1 ? 's' : ''} · ${activeCount} active</div>
+      <div class="room-devices">${tags || '<span class="room-tag">No devices</span>'}</div>
+      <div class="room-view-btn">View Devices <i class="fa-solid fa-arrow-right" style="font-size:.7rem;"></i></div>
+    `;
+    card.addEventListener('click', () => showRoomDetail(room.name));
+    grid.appendChild(card);
+  });
+}
+
+function renderDetailDevices(roomName) {
+  const grid = document.getElementById('detailGrid');
+  const roomDevices = devices.filter(d => d.room === roomName);
+  grid.innerHTML = '';
+  if (roomDevices.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3);">No devices in this room</div>`;
+    return;
+  }
+  roomDevices.forEach(device => {
+    const icon = ICON_MAP[device.category] || 'fa-solid fa-circle-nodes';
+    const card = document.createElement('div');
+    card.className = `device-card${device.on ? ' active-card' : ''}`;
+    card.innerHTML = `
+      <div class="device-top">
+        <div class="device-icon-wrap icon-${device.category}"><i class="${icon}"></i></div>
+      </div>
+      <div class="device-name">${escHtml(device.name)}</div>
+      <div class="device-room"><i class="fa-solid fa-location-dot" style="font-size:.7rem;margin-right:4px"></i>${device.room}</div>
+      <div class="device-bottom">
+        <span class="device-status ${device.on ? 'status-on' : 'status-off'}">${device.on ? '● Online' : '○ Offline'}</span>
+        <label class="switch">
+          <input type="checkbox" class="device-toggle" data-id="${device.id}" ${device.on ? 'checked' : ''}/>
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.device-toggle').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const d = devices.find(x => x.id === Number(chk.dataset.id));
+      if (!d) return;
+      d.on = !d.on;
+      saveDevices(devices);
+      renderDetailDevices(roomName);
+      renderRooms();
+      showToast(`${d.name} turned ${d.on ? 'ON' : 'OFF'}`);
+    });
+  });
+}
+
+function showRoomDetail(roomName) {
+  document.getElementById('detailTitle').textContent = roomName;
+  document.getElementById('roomDetail').style.display = '';
+  renderDetailDevices(roomName);
+  document.getElementById('roomDetail').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('closeDetail').addEventListener('click', () => {
+  document.getElementById('roomDetail').style.display = 'none';
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initNotif();
+  devices = loadDevices();
+  renderRooms();
+});
+</script>
+
+<style>
+.room-view-btn {
+  margin-top: 1rem; font-size: 0.78rem; color: var(--accent); font-weight: 600;
+  display: flex; align-items: center; gap: 0.4rem; opacity: 0; transition: opacity 0.2s;
+}
+.room-card:hover .room-view-btn { opacity: 1; }
+</style>
+</body>
+</html>

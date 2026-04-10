@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Devices</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+    <span class="brand-name">NexHome</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"    class="nav-link">Dashboard</a></li>
+    <li><a href="rooms.html"    class="nav-link">Rooms</a></li>
+    <li><a href="devices.html"  class="nav-link active">Devices</a></li>
+    <li><a href="energy.html"   class="nav-link">Energy</a></li>
+    <li><a href="security.html" class="nav-link">Security</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-notif" id="notifBtn" title="Notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </button>
+    <div class="user-avatar" title="Profile">JD</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    class="mob-link">Dashboard</a>
+  <a href="rooms.html"    class="mob-link">Rooms</a>
+  <a href="devices.html"  class="mob-link active">Devices</a>
+  <a href="energy.html"   class="mob-link">Energy</a>
+  <a href="security.html" class="mob-link">Security</a>
+</div>
+
+<div class="page-main">
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-orb"></div>
+    <div class="container page-hero-content">
+      <p class="page-hero-label">Manage</p>
+      <h1 class="page-hero-title">All Devices</h1>
+      <p class="page-hero-sub">Toggle, add, or remove any device across your home.</p>
+    </div>
+  </div>
+
+  <!-- DEVICES SECTION -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-label">Device List</p>
+          <h2 class="section-title" id="deviceCount">Loading…</h2>
+        </div>
+        <button class="btn-add" id="openAddModal">
+          <i class="fa-solid fa-plus"></i> Add Device
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="lighting">Lighting</button>
+        <button class="filter-btn" data-filter="climate">Climate</button>
+        <button class="filter-btn" data-filter="security">Security</button>
+        <button class="filter-btn" data-filter="entertainment">Entertainment</button>
+        <button class="filter-btn" data-filter="appliances">Appliances</button>
+      </div>
+
+      <div class="devices-grid" id="devicesGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+      <span class="brand-name">NexHome</span>
+    </div>
+    <p class="footer-copy">© 2025 NexHome. Smart Living Platform.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ADD DEVICE MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="addModal">
+    <div class="modal-header">
+      <h3>Add New Device</h3>
+      <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Device Name</label>
+        <input type="text" id="deviceName" placeholder="e.g. Living Room Bulb"/>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="deviceCategory">
+          <option value="lighting">Lighting</option>
+          <option value="climate">Climate</option>
+          <option value="security">Security</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="appliances">Appliances</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Room</label>
+        <select id="deviceRoom">
+          <option value="Living Room">Living Room</option>
+          <option value="Bedroom">Bedroom</option>
+          <option value="Kitchen">Kitchen</option>
+          <option value="Bathroom">Bathroom</option>
+          <option value="Garage">Garage</option>
+          <option value="Office">Office</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <div class="toggle-row">
+          <span>Off</span>
+          <label class="switch">
+            <input type="checkbox" id="deviceStatus"/>
+            <span class="slider"></span>
+          </label>
+          <span>On</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelModal">Cancel</button>
+      <button class="btn-save" id="saveDevice">Add Device</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <p>Notifications</p>
+    <button id="closeNotif"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <ul class="notif-list">
+    <li><i class="fa-solid fa-triangle-exclamation notif-warn"></i> Living Room AC reached 26°C</li>
+    <li><i class="fa-solid fa-bolt notif-info"></i> Energy peak detected — 3:00 PM</li>
+    <li><i class="fa-solid fa-door-open notif-ok"></i> Front door opened at 6:32 PM</li>
+  </ul>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="shared.js"></script>
+<script>
+let currentFilter = 'all';
+
+function updateTitle() {
+  const count = devices.length;
+  const active = getActiveCount();
+  document.getElementById('deviceCount').textContent = `${count} Devices · ${active} Active`;
+}
+
+function getFilteredDevices() {
+  return currentFilter === 'all' ? devices : devices.filter(d => d.category === currentFilter);
+}
+
+function renderDevices() {
+  const grid = document.getElementById('devicesGrid');
+  const filtered = getFilteredDevices();
+  grid.innerHTML = '';
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3);">
+      <i class="fa-solid fa-circle-exclamation" style="font-size:2rem;display:block;margin-bottom:1rem"></i>No devices in this category</div>`;
+    return;
+  }
+  filtered.forEach(device => {
+    const icon = ICON_MAP[device.category] || 'fa-solid fa-circle-nodes';
+    const card = document.createElement('div');
+    card.className = `device-card${device.on ? ' active-card' : ''}`;
+    card.dataset.id = device.id;
+    card.innerHTML = `
+      <div class="device-top">
+        <div class="device-icon-wrap icon-${device.category}"><i class="${icon}"></i></div>
+        <div class="device-actions">
+          <button class="btn-delete" data-id="${device.id}" title="Delete device"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+      <div class="device-name">${escHtml(device.name)}</div>
+      <div class="device-room"><i class="fa-solid fa-location-dot" style="font-size:.7rem;margin-right:4px"></i>${device.room}</div>
+      <div class="device-bottom">
+        <span class="device-status ${device.on ? 'status-on' : 'status-off'}">${device.on ? '● Online' : '○ Offline'}</span>
+        <label class="switch" title="Toggle ${device.name}">
+          <input type="checkbox" class="device-toggle" data-id="${device.id}" ${device.on ? 'checked' : ''}/>
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('.device-toggle').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const d = devices.find(x => x.id === Number(chk.dataset.id));
+      if (!d) return;
+      d.on = !d.on;
+      saveDevices(devices);
+      renderDevices();
+      updateTitle();
+      showToast(`${d.name} turned ${d.on ? 'ON' : 'OFF'}`);
+    });
+  });
+
+  grid.querySelectorAll('.btn-delete').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = Number(btn.dataset.id);
+      const d = devices.find(x => x.id === id);
+      if (!d) return;
+      if (!confirm(`Delete "${d.name}"?`)) return;
+      devices = devices.filter(x => x.id !== id);
+      saveDevices(devices);
+      renderDevices();
+      updateTitle();
+      showToast(`🗑️ "${d.name}" deleted`);
+    });
+  });
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderDevices();
+  });
+});
+
+// Modal
+(function initModal() {
+  const overlay   = document.getElementById('modalOverlay');
+  const openBtn   = document.getElementById('openAddModal');
+  const closeBtn  = document.getElementById('closeModal');
+  const cancelBtn = document.getElementById('cancelModal');
+  const saveBtn   = document.getElementById('saveDevice');
+
+  function openModal() { overlay.classList.add('open'); document.getElementById('deviceName').focus(); }
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.getElementById('deviceName').value = '';
+    document.getElementById('deviceStatus').checked = false;
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  cancelBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+  saveBtn.addEventListener('click', () => {
+    const name     = document.getElementById('deviceName').value.trim();
+    const category = document.getElementById('deviceCategory').value;
+    const room     = document.getElementById('deviceRoom').value;
+    const on       = document.getElementById('deviceStatus').checked;
+    if (!name) { document.getElementById('deviceName').focus(); showToast('⚠️ Please enter a device name'); return; }
+    const newDevice = { id: nextId++, name, category, room, on };
+    devices.push(newDevice);
+    saveDevices(devices);
+    if (currentFilter !== 'all' && currentFilter !== category) {
+      currentFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+    }
+    renderDevices();
+    updateTitle();
+    closeModal();
+    showToast(`✅ "${name}" added successfully!`);
+  });
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initNotif();
+  devices = loadDevices();
+  renderDevices();
+  updateTitle();
+});
+</script>
+</body>
+</html>

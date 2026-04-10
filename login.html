@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Login</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .login-bg {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 2rem;
+    }
+    .login-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.22; pointer-events: none;
+      animation: orb-float 8s ease-in-out infinite alternate;
+    }
+    .login-orb.o1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -150px; }
+    .login-orb.o2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; animation-delay: 2s; }
+    .login-orb.o3 { width: 250px; height: 250px; background: var(--accent3); top: 50%; left: 50%; animation-delay: 4s; }
+    .login-card {
+      position: relative; z-index: 1;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2.75rem 2.5rem;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+    }
+    .login-brand {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 2rem;
+      font-family: var(--font-head); font-size: 1.5rem; font-weight: 800;
+    }
+    .login-brand .brand-icon { color: var(--accent); font-size: 1.6rem; }
+    .login-brand .brand-name {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .login-title { font-family: var(--font-head); font-size: 1.55rem; font-weight: 800; text-align: center; margin-bottom: 0.4rem; }
+    .login-sub { font-size: 0.88rem; color: var(--text2); text-align: center; margin-bottom: 2rem; }
+    .login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 0.9rem; pointer-events: none; }
+    .input-wrap input {
+      width: 100%; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.8rem 1rem 0.8rem 2.75rem;
+      color: var(--text); font-size: 0.92rem; outline: none; transition: var(--transition);
+    }
+    .input-wrap input::placeholder { color: var(--text3); }
+    .input-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,140,255,0.12); }
+    .input-wrap .eye-btn {
+      position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%);
+      color: var(--text3); font-size: 0.85rem; cursor: pointer; background: none; border: none;
+      transition: var(--transition);
+    }
+    .input-wrap .eye-btn:hover { color: var(--text); }
+    .login-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; }
+    .remember-label { display: flex; align-items: center; gap: 0.5rem; color: var(--text2); cursor: pointer; user-select: none; }
+    .remember-label input[type=checkbox] { accent-color: var(--accent); width: 14px; height: 14px; }
+    .forgot-link { color: var(--accent); font-weight: 500; }
+    .forgot-link:hover { text-decoration: underline; }
+    .btn-login {
+      width: 100%; padding: 0.85rem; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; font-size: 0.95rem; font-weight: 700; border: none;
+      cursor: pointer; transition: var(--transition); margin-top: 0.4rem;
+      font-family: var(--font-body); display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-login:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(79,140,255,0.3); }
+    .btn-login:active { transform: translateY(0); }
+    .divider { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider span { font-size: 0.75rem; color: var(--text3); }
+    .btn-demo {
+      width: 100%; padding: 0.75rem; border-radius: var(--radius-sm);
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text2); font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; transition: var(--transition); font-family: var(--font-body);
+    }
+    .btn-demo:hover { border-color: var(--accent3); color: var(--accent3); background: rgba(0,229,160,0.05); }
+    .login-error {
+      background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3);
+      border-radius: var(--radius-sm); padding: 0.7rem 1rem; font-size: 0.83rem; color: var(--warn);
+      display: none; align-items: center; gap: 0.5rem;
+    }
+    .login-error.show { display: flex; }
+    .login-footer-txt { text-align: center; font-size: 0.8rem; color: var(--text3); margin-top: 1.25rem; }
+    .login-footer-txt a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .login-footer-txt a:hover { text-decoration: underline; }
+    .login-page-footer { text-align: center; color: var(--text3); font-size: 0.78rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+<div class="login-bg">
+  <div class="login-orb o1"></div>
+  <div class="login-orb o2"></div>
+  <div class="login-orb o3"></div>
+
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+      <span class="brand-name">NexHome</span>
+    </div>
+    <h1 class="login-title">Welcome back 👋</h1>
+    <p class="login-sub">Sign in to your smart home dashboard</p>
+
+    <div class="login-form">
+      <div class="login-error" id="loginError">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginErrorMsg">Invalid email or password.</span>
+      </div>
+
+      <div class="input-wrap">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" id="emailInput" placeholder="Email address" autocomplete="email"/>
+      </div>
+
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password"/>
+        <button class="eye-btn" id="eyeBtn" tabindex="-1" title="Toggle password visibility">
+          <i class="fa-regular fa-eye" id="eyeIcon"></i>
+        </button>
+      </div>
+
+      <div class="login-row">
+        <label class="remember-label">
+          <input type="checkbox" id="rememberMe" checked/>
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button class="btn-login" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+      </button>
+
+      <div class="divider"><span>or</span></div>
+
+      <button class="btn-demo" id="demoBtn">
+        <i class="fa-solid fa-play" style="margin-right:.4rem;font-size:.8rem"></i>
+        Continue as Demo User
+      </button>
+    </div>
+
+    <p class="login-footer-txt">Don't have an account? <a href="register.html">Register here</a></p>
+  </div>
+</div>
+<p class="login-page-footer">Made by Shrey Shah</p>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Default credentials
+  const DEFAULT_USERS = [
+    { email: 'user@nexhome.io', password: 'password123', name: 'NexHome User', initials: 'NU' },
+    { email: 'admin@nexhome.io', password: 'admin123',    name: 'Admin User', initials: 'AU' },
+  ];
+
+  function loadStoredUsers() {
+    try { return JSON.parse(localStorage.getItem('nexhome_users') || '[]'); } catch (e) { return []; }
+  }
+
+  function getAllUsers() {
+    return [...DEFAULT_USERS, ...loadStoredUsers()];
+  }
+
+  function showToast(msg, duration = 2600) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), duration);
+  }
+
+  // Toggle password visibility
+  document.getElementById('eyeBtn').addEventListener('click', () => {
+    const input = document.getElementById('passwordInput');
+    const icon  = document.getElementById('eyeIcon');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fa-regular fa-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'fa-regular fa-eye';
+    }
+  });
+
+  function attemptLogin(email, password) {
+    const user = getAllUsers().find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+    if (!user) {
+      const err = document.getElementById('loginError');
+      document.getElementById('loginErrorMsg').textContent = 'Invalid email or password.';
+      err.classList.add('show');
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('passwordInput').focus();
+      return;
+    }
+    sessionStorage.setItem('nexhome_user', JSON.stringify({ name: user.name, initials: user.initials, email: user.email }));
+    showToast(`✅ Welcome back, ${user.name.split(' ')[0]}!`);
+    setTimeout(() => { window.location.href = 'index.html'; }, 900);
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const email    = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    attemptLogin(email, password);
+  });
+
+  // Enter key to login
+  [document.getElementById('emailInput'), document.getElementById('passwordInput')].forEach(el => {
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+  });
+
+  document.getElementById('demoBtn').addEventListener('click', () => {
+    sessionStorage.setItem('nexhome_user', JSON.stringify({ name: 'Demo User', initials: 'DU', email: 'demo@nexhome.io' }));
+    showToast('🎉 Entering demo mode...');
+    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+  });
+
+  if (sessionStorage.getItem('registrationSuccess')) {
+    sessionStorage.removeItem('registrationSuccess');
+    showToast('✅ Registration successful. Please sign in.');
+  }
+</script>
+</body>
+</html>

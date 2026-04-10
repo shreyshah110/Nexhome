@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexHome — Security</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span>
+    <span class="brand-name">NexHome</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"    class="nav-link">Dashboard</a></li>
+    <li><a href="rooms.html"    class="nav-link">Rooms</a></li>
+    <li><a href="devices.html"  class="nav-link">Devices</a></li>
+    <li><a href="energy.html"   class="nav-link">Energy</a></li>
+    <li><a href="security.html" class="nav-link active">Security</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-notif" id="notifBtn" title="Notifications">
+      <i class="fa-regular fa-bell"></i><span class="notif-badge">3</span>
+    </button>
+    <div class="user-avatar" title="Profile">JD</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html"    class="mob-link">Dashboard</a>
+  <a href="rooms.html"    class="mob-link">Rooms</a>
+  <a href="devices.html"  class="mob-link">Devices</a>
+  <a href="energy.html"   class="mob-link">Energy</a>
+  <a href="security.html" class="mob-link active">Security</a>
+</div>
+
+<div class="page-main">
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="page-hero-orb" style="background:var(--accent2);"></div>
+    <div class="container page-hero-content">
+      <p class="page-hero-label">Protection</p>
+      <h1 class="page-hero-title">Security Center</h1>
+      <p class="page-hero-sub">Cameras, smart locks, alarms, access logs, and AI threat detection — all here.</p>
+    </div>
+  </div>
+
+  <!-- SECURITY SCORE + OVERVIEW -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Status</p><h2 class="section-title">Overview</h2></div>
+        <div class="security-status-badge" id="statusBadge"><i class="fa-solid fa-circle-check"></i> All Clear</div>
+      </div>
+
+      <div class="sec-overview-grid">
+        <!-- Score ring -->
+        <div class="sec-score-card">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="45" stroke="var(--surface2)" stroke-width="8"/>
+            <circle id="scoreRingFg" cx="55" cy="55" r="45" stroke="var(--accent3)" stroke-width="8"
+              stroke-dasharray="283" stroke-dashoffset="42" transform="rotate(-90 55 55)"/>
+          </svg>
+          <div class="sec-score-overlay">
+            <span class="sec-score-num" id="secScoreNum">85</span>
+            <span class="sec-score-lbl">Score</span>
+          </div>
+          <p class="sec-score-label">Security Score</p>
+          <p style="font-size:.75rem;color:var(--text3);text-align:center">Good — 2 improvements available</p>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="sec-stats-col">
+          <div class="sec-stat"><i class="fa-solid fa-video" style="color:var(--accent)"></i><div><p class="sec-stat-val" id="camOnlineCount">2</p><p class="sec-stat-lbl">Cameras Online</p></div></div>
+          <div class="sec-stat"><i class="fa-solid fa-lock" style="color:var(--accent3)"></i><div><p class="sec-stat-val" id="locksLockedCount">3</p><p class="sec-stat-lbl">Locks Secured</p></div></div>
+          <div class="sec-stat"><i class="fa-solid fa-shield-halved" style="color:var(--accent2)"></i><div><p class="sec-stat-val" id="sensorsActiveCount">5</p><p class="sec-stat-lbl">Sensors Active</p></div></div>
+          <div class="sec-stat"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warn)"></i><div><p class="sec-stat-val" id="alertCount">0</p><p class="sec-stat-lbl">Active Alerts</p></div></div>
+        </div>
+
+        <!-- Camera feed -->
+        <div class="cam-card">
+          <div class="cam-screen">
+            <i class="fa-solid fa-video"></i><p>Front Door — Live</p>
+            <span class="live-dot"></span>
+          </div>
+          <p class="cam-label">Camera 1 — Front Door</p>
+        </div>
+        <div class="cam-card">
+          <div class="cam-screen">
+            <i class="fa-solid fa-video"></i><p>Garage — Live</p>
+            <span class="live-dot"></span>
+          </div>
+          <p class="cam-label">Camera 2 — Garage</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANCED SECURITY FEATURES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Protection</p><h2 class="section-title">Security Features</h2></div>
+      </div>
+      <div class="sec-feature-grid">
+        <!-- AI Motion Detection -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(79,140,255,.12);color:var(--accent)"><i class="fa-solid fa-brain"></i></div>
+            <div><p class="sec-feature-title">AI Motion Detection</p><p class="sec-feature-sub">Distinguish people, pets, cars</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Enabled</span>
+            <label class="switch"><input type="checkbox" id="featAI" checked onchange="toggleFeature(this,'AI Motion Detection')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Facial Recognition -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(124,92,252,.12);color:var(--accent2)"><i class="fa-solid fa-face-viewfinder"></i></div>
+            <div><p class="sec-feature-title">Facial Recognition</p><p class="sec-feature-sub">Identify known residents</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Enabled</span>
+            <label class="switch"><input type="checkbox" id="featFace" checked onchange="toggleFeature(this,'Facial Recognition')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Perimeter Alert -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(0,229,160,.12);color:var(--accent3)"><i class="fa-solid fa-vector-square"></i></div>
+            <div><p class="sec-feature-title">Perimeter Zones</p><p class="sec-feature-sub">Virtual boundary alerts</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Active</span>
+            <label class="switch"><input type="checkbox" id="featZone" checked onchange="toggleFeature(this,'Perimeter Zones')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Glass Break -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(255,107,53,.12);color:var(--warn)"><i class="fa-solid fa-burst"></i></div>
+            <div><p class="sec-feature-title">Glass Break Sensor</p><p class="sec-feature-sub">Acoustic detection</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Enabled</span>
+            <label class="switch"><input type="checkbox" id="featGlass" checked onchange="toggleFeature(this,'Glass Break Sensor')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Auto-Lock -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(0,229,160,.12);color:var(--accent3)"><i class="fa-solid fa-lock"></i></div>
+            <div><p class="sec-feature-title">Auto-Lock Doors</p><p class="sec-feature-sub">Lock after 2 min unlocked</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>On</span>
+            <label class="switch"><input type="checkbox" id="featAutoLock" checked onchange="toggleFeature(this,'Auto-Lock')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Siren -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(255,107,53,.12);color:var(--warn)"><i class="fa-solid fa-bullhorn"></i></div>
+            <div><p class="sec-feature-title">Siren & Strobe</p><p class="sec-feature-sub">120dB alarm on breach</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Standby</span>
+            <label class="switch"><input type="checkbox" id="featSiren" checked onchange="toggleFeature(this,'Siren')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Two-factor access -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(79,140,255,.12);color:var(--accent)"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div><p class="sec-feature-title">2FA Door Access</p><p class="sec-feature-sub">Phone confirm + keypad</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Enabled</span>
+            <label class="switch"><input type="checkbox" id="feat2FA" onchange="toggleFeature(this,'2FA Door Access')"/><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <!-- Night Vision -->
+        <div class="sec-feature-card">
+          <div class="sec-feature-header">
+            <div class="sec-feature-icon" style="background:rgba(124,92,252,.12);color:var(--accent2)"><i class="fa-solid fa-eye"></i></div>
+            <div><p class="sec-feature-title">Night Vision</p><p class="sec-feature-sub">IR cameras auto-enable at dusk</p></div>
+          </div>
+          <div class="sec-feature-toggle">
+            <span>Auto</span>
+            <label class="switch"><input type="checkbox" id="featNV" checked onchange="toggleFeature(this,'Night Vision')"/><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCKS PANEL -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Access Control</p><h2 class="section-title">Smart Locks</h2></div>
+      </div>
+      <div class="locks-grid" id="locksGrid"></div>
+    </div>
+  </section>
+
+  <!-- ALARM MODES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Alarm</p><h2 class="section-title">Alarm Modes</h2></div>
+        <div style="font-size:.8rem;color:var(--text2)">Current: <span id="currentMode" style="color:var(--accent3);font-weight:700">Away</span></div>
+      </div>
+      <div class="alarm-grid">
+        <button class="alarm-btn alarm-home" id="alarmHome">
+          <i class="fa-solid fa-house-lock"></i><span>Home</span>
+          <p>Armed — interior sensors off</p>
+        </button>
+        <button class="alarm-btn alarm-away active-alarm" id="alarmAway">
+          <i class="fa-solid fa-person-walking-arrow-right"></i><span>Away</span>
+          <p>All sensors active</p>
+        </button>
+        <button class="alarm-btn alarm-night" id="alarmNight">
+          <i class="fa-solid fa-moon"></i><span>Night</span>
+          <p>Perimeter only</p>
+        </button>
+        <button class="alarm-btn" id="alarmVacation">
+          <i class="fa-solid fa-plane"></i><span>Vacation</span>
+          <p>Maximum protection</p>
+        </button>
+        <button class="alarm-btn alarm-disarm" id="alarmDisarm">
+          <i class="fa-solid fa-shield-xmark"></i><span>Disarm</span>
+          <p>All sensors off</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY DEVICES -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">Devices</p><h2 class="section-title">Security Devices</h2></div>
+      </div>
+      <div class="devices-grid" id="secDevicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACCESS LOG -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="section-label">History</p><h2 class="section-title">Access Log</h2></div>
+        <button class="btn-add" id="addEventBtn"><i class="fa-solid fa-plus"></i> Simulate Event</button>
+      </div>
+      <div class="security-log" id="accessLogWrap">
+        <ul class="log-list" id="logList"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="nav-brand"><span class="brand-icon"><i class="fa-solid fa-house-signal"></i></span><span class="brand-name">NexHome</span></div>
+    <p class="footer-copy">© 2025 NexHome. Smart Living Platform.</p>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Support</a></div>
+  </div>
+</footer>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header"><p>Notifications</p><button id="closeNotif"><i class="fa-solid fa-xmark"></i></button></div>
+  <ul class="notif-list">
+    <li><i class="fa-solid fa-triangle-exclamation notif-warn"></i> Living Room AC reached 26°C</li>
+    <li><i class="fa-solid fa-bolt notif-info"></i> Energy peak detected — 3:00 PM</li>
+    <li><i class="fa-solid fa-door-open notif-ok"></i> Front door opened at 6:32 PM</li>
+  </ul>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+.sec-overview-grid { display: grid; grid-template-columns: 140px 1fr 1fr 1fr; gap: 1.25rem; align-items: start; }
+.sec-score-card { display: flex; flex-direction: column; align-items: center; gap: .5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; position: relative; }
+.sec-score-overlay { position: absolute; top: calc(1.25rem + 30px); display: flex; flex-direction: column; align-items: center; }
+.sec-score-num { font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; }
+.sec-score-lbl { font-size: .65rem; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; }
+.sec-score-label { font-family: var(--font-head); font-size: .85rem; font-weight: 700; margin-top: .25rem; }
+.sec-stats-col { display: flex; flex-direction: column; gap: .6rem; }
+.sec-stat { display: flex; align-items: center; gap: .75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .75rem 1rem; }
+.sec-stat i { font-size: 1.2rem; flex-shrink: 0; }
+.sec-stat-val { font-family: var(--font-head); font-size: 1.2rem; font-weight: 800; line-height: 1; }
+.sec-stat-lbl { font-size: .72rem; color: var(--text2); margin-top: 2px; }
+.locks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; }
+.lock-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .65rem; text-align: center; transition: var(--transition); }
+.lock-item:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.lock-item-icon { font-size: 2rem; }
+.lock-item-name { font-weight: 700; font-size: .9rem; }
+.lock-item-room { font-size: .75rem; color: var(--text2); }
+.lock-item-btn { padding: .5rem 1.1rem; border-radius: 99px; font-size: .82rem; font-weight: 700; cursor: pointer; transition: var(--transition); font-family: var(--font-body); display: flex; align-items: center; gap: .4rem; }
+.lock-btn-locked { background: rgba(0,229,160,.1); color: var(--accent3); border: 1px solid rgba(0,229,160,.3); }
+.lock-btn-locked:hover { background: rgba(0,229,160,.2); }
+.lock-btn-open { background: rgba(255,107,53,.1); color: var(--warn); border: 1px solid rgba(255,107,53,.3); }
+.lock-btn-open:hover { background: rgba(255,107,53,.2); }
+.security-log { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+@media(max-width:900px){
+  .sec-overview-grid { grid-template-columns: 1fr 1fr; }
+  .sec-score-card { grid-column: 1 / -1; flex-direction: row; gap: 1.5rem; align-items: center; justify-content: space-between; }
+  .sec-score-overlay { position: static; align-items: flex-start; }
+  .page-hero { padding: 2rem 1rem; }
+  .container { padding: 0 1rem; }
+}
+@media(max-width:760px){
+  .sec-overview-grid { grid-template-columns: 1fr; }
+  .sec-score-card { flex-direction: column; }
+  .sec-score-overlay { position: absolute; top: calc(1.25rem + 30px); left: 50%; transform: translateX(-50%); }
+  .sec-feature-grid { grid-template-columns: 1fr; }
+  .locks-grid { grid-template-columns: 1fr; }
+  .alarm-grid { grid-template-columns: 1fr; }
+  .sec-stats-col { gap: 0.5rem; }
+  .security-status-badge { width: 100%; justify-content: center; }
+}
+@media(max-width:600px){
+  .alarm-grid { grid-template-columns: 1fr; }
+  .sec-feature-grid { grid-template-columns: 1fr; }
+  .locks-grid { grid-template-columns: 1fr; }
+  .sec-stats-col { gap: 0.4rem; }
+  .sec-stat { padding: 0.6rem 0.8rem; }
+  .sec-stat-val { font-size: 1rem; }
+  .sec-stat-lbl { font-size: 0.65rem; }
+  .lock-item-btn { width: 100%; justify-content: center; }
+  .sec-feature-card { padding: 1rem; }
+  .alarm-btn { padding: 1.2rem 0.9rem; }
+  .security-log { padding: 1rem; }
+}
+@media(max-width:480px){
+  .page-hero-title { font-size: clamp(1.9rem, 6vw, 2.4rem); }
+  .page-hero-sub { font-size: 0.95rem; max-width: 100%; }
+  .sec-score-card { padding: 1rem; }
+  .sec-score-num { font-size: 1.3rem; }
+  .sec-score-label { font-size: 0.8rem; }
+  .security-status-badge { padding: 0.5rem 0.85rem; font-size: .8rem; }
+  .alarm-btn { padding: 1rem 0.8rem; }
+  .sec-feature-toggle { flex-direction: column; align-items: flex-start; gap: .5rem; }
+}
+</style>
+
+<script src="shared.js"></script>
+<script>
+// ── LOCKS DATA ───────────────────────────────────────
+const LOCKS = [
+  { id: 'l1', name: 'Front Door',   room: 'Entrance',   locked: true  },
+  { id: 'l2', name: 'Back Door',    room: 'Garden',     locked: true  },
+  { id: 'l3', name: 'Garage Door',  room: 'Garage',     locked: true  },
+  { id: 'l4', name: 'Office Lock',  room: 'Office',     locked: false },
+];
+
+function saveLocks() { try { sessionStorage.setItem('nexhome_locks', JSON.stringify(LOCKS)); } catch(e){} }
+function loadLocks() {
+  try { const r = sessionStorage.getItem('nexhome_locks'); if(r) { const d = JSON.parse(r); d.forEach((l,i) => { if(LOCKS[i]) LOCKS[i].locked = l.locked; }); } } catch(e){}
+}
+
+function renderLocks() {
+  const grid = document.getElementById('locksGrid');
+  grid.innerHTML = '';
+  LOCKS.forEach(lock => {
+    const item = document.createElement('div');
+    item.className = 'lock-item';
+    item.innerHTML = `
+      <div class="lock-item-icon" style="color:${lock.locked ? 'var(--accent3)' : 'var(--warn)'}">${lock.locked ? '<i class="fa-solid fa-lock"></i>' : '<i class="fa-solid fa-lock-open"></i>'}</div>
+      <p class="lock-item-name">${escHtml(lock.name)}</p>
+      <p class="lock-item-room">${escHtml(lock.room)}</p>
+      <button class="lock-item-btn ${lock.locked ? 'lock-btn-locked' : 'lock-btn-open'}" data-id="${lock.id}">
+        ${lock.locked ? '<i class="fa-solid fa-lock"></i> Locked' : '<i class="fa-solid fa-lock-open"></i> Unlocked'}
+      </button>
+    `;
+    grid.appendChild(item);
+  });
+  grid.querySelectorAll('.lock-item-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lock = LOCKS.find(l => l.id === btn.dataset.id);
+      if (!lock) return;
+      lock.locked = !lock.locked;
+      saveLocks();
+      renderLocks();
+      updateSecStats();
+      addSecurityEvent(`${lock.name} ${lock.locked ? 'locked' : 'unlocked'} — Manual`, lock.locked ? 'ok' : 'warn');
+      renderLog();
+      showToast(lock.locked ? `🔒 ${lock.name} locked` : `🔓 ${lock.name} unlocked`);
+    });
+  });
+}
+
+// ── SECURITY SCORE ───────────────────────────────────
+function computeScore() {
+  let score = 60;
+  if (document.getElementById('featAI')?.checked)       score += 5;
+  if (document.getElementById('featFace')?.checked)     score += 5;
+  if (document.getElementById('featZone')?.checked)     score += 5;
+  if (document.getElementById('featGlass')?.checked)    score += 4;
+  if (document.getElementById('featAutoLock')?.checked) score += 5;
+  if (document.getElementById('featSiren')?.checked)    score += 4;
+  if (document.getElementById('feat2FA')?.checked)      score += 8;
+  if (document.getElementById('featNV')?.checked)       score += 4;
+  const lockedCount = LOCKS.filter(l => l.locked).length;
+  score += lockedCount * 1;
+  return Math.min(score, 100);
+}
+
+function updateScoreRing(score) {
+  const circumference = 283;
+  const offset = circumference - (score / 100) * circumference;
+  const ring = document.getElementById('scoreRingFg');
+  if (!ring) return;
+  ring.style.strokeDashoffset = offset;
+  ring.style.stroke = score >= 80 ? 'var(--accent3)' : score >= 60 ? '#ffc832' : 'var(--warn)';
+  document.getElementById('secScoreNum').textContent = score;
+}
+
+function updateSecStats() {
+  const camOnline   = devices.filter(d => d.category === 'security' && d.on).length;
+  const lockedCount = LOCKS.filter(l => l.locked).length;
+  const sensors     = devices.filter(d => d.category === 'security').length;
+  document.getElementById('camOnlineCount').textContent  = camOnline;
+  document.getElementById('locksLockedCount').textContent = lockedCount;
+  document.getElementById('sensorsActiveCount').textContent = sensors;
+  updateScoreRing(computeScore());
+}
+
+// ── FEATURE TOGGLES ──────────────────────────────────
+window.toggleFeature = function(chk, name) {
+  const on = chk.checked;
+  addSecurityEvent(`${name} ${on ? 'enabled' : 'disabled'}`, on ? 'info' : 'warn');
+  renderLog();
+  updateSecStats();
+  showToast(`${on ? '✅' : '⚠️'} ${name} ${on ? 'enabled' : 'disabled'}`);
+};
+
+// ── LOG ──────────────────────────────────────────────
+function renderLog() {
+  const list = document.getElementById('logList');
+  if (!list) return;
+  const log = loadSecurityLog();
+  list.innerHTML = '';
+  log.slice(0, 15).forEach(entry => {
+    const li = document.createElement('li');
+    const iconMap = { ok:'fa-solid fa-circle-check', warn:'fa-solid fa-triangle-exclamation', info:'fa-solid fa-circle-info' };
+    const colorMap = { ok:'var(--accent3)', warn:'var(--warn)', info:'var(--accent)' };
+    li.innerHTML = `<i class="${iconMap[entry.type]||'fa-solid fa-circle-info'}" style="color:${colorMap[entry.type]||'var(--accent)'}"></i><span class="log-time">${entry.time}</span>${escHtml(entry.msg)}`;
+    list.appendChild(li);
+  });
+}
+
+// Simulate events
+const DEMO_EVENTS = [
+  { msg:'Motion detected — Front Yard', type:'warn' },
+  { msg:'Front Door opened — James', type:'ok' },
+  { msg:'Unknown face detected — Garage', type:'warn' },
+  { msg:'All sensors checked — OK', type:'info' },
+  { msg:'Doorbell pressed — Visitor', type:'info' },
+  { msg:'Window sensor triggered — Kitchen', type:'warn' },
+  { msg:'Package delivery detected', type:'info' },
+  { msg:'Security scan complete — No threats', type:'ok' },
+];
+
+document.getElementById('addEventBtn').addEventListener('click', () => {
+  const e = DEMO_EVENTS[Math.floor(Math.random() * DEMO_EVENTS.length)];
+  addSecurityEvent(e.msg, e.type);
+  renderLog();
+  if (e.type === 'warn') {
+    document.getElementById('alertCount').textContent = parseInt(document.getElementById('alertCount').textContent) + 1;
+    document.getElementById('statusBadge').innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Alert';
+    document.getElementById('statusBadge').style.cssText = 'background:rgba(255,107,53,.1);border-color:rgba(255,107,53,.3);color:var(--warn);';
+  }
+  showToast('🔔 ' + e.msg);
+});
+
+// ── ALARM MODES ──────────────────────────────────────
+document.querySelectorAll('.alarm-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.alarm-btn').forEach(b => b.classList.remove('active-alarm'));
+    btn.classList.add('active-alarm');
+    const mode = btn.querySelector('span').textContent;
+    document.getElementById('currentMode').textContent = mode;
+    addSecurityEvent(`Alarm mode set to ${mode}`, mode === 'Disarm' ? 'warn' : 'info');
+    renderLog();
+    const badge = document.getElementById('statusBadge');
+    if (mode === 'Disarm') {
+      badge.innerHTML = '<i class="fa-solid fa-shield-xmark"></i> Disarmed';
+      badge.style.cssText = 'background:rgba(255,107,53,.1);border-color:rgba(255,107,53,.3);color:var(--warn);';
+    } else {
+      badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${mode} Mode`;
+      badge.style.cssText = '';
+    }
+    showToast(`🛡️ Alarm: ${mode} mode`);
+  });
+});
+
+// ── SECURITY DEVICES ─────────────────────────────────
+function renderSecDevices() {
+  const grid = document.getElementById('secDevicesGrid');
+  const secDevices = devices.filter(d => d.category === 'security');
+  grid.innerHTML = '';
+  if (secDevices.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3);">No security devices found.</div>`;
+    return;
+  }
+  secDevices.forEach(device => {
+    const card = document.createElement('div');
+    card.className = `device-card${device.on ? ' active-card' : ''}`;
+    card.innerHTML = `
+      <div class="device-top">
+        <div class="device-icon-wrap icon-security"><i class="fa-solid fa-shield-halved"></i></div>
+      </div>
+      <div class="device-name">${escHtml(device.name)}</div>
+      <div class="device-room"><i class="fa-solid fa-location-dot" style="font-size:.7rem;margin-right:4px"></i>${device.room}</div>
+      <div class="device-bottom">
+        <span class="device-status ${device.on ? 'status-on' : 'status-off'}">${device.on ? '● Online' : '○ Offline'}</span>
+        <label class="switch"><input type="checkbox" class="device-toggle" data-id="${device.id}" ${device.on ? 'checked' : ''}/><span class="slider"></span></label>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.device-toggle').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const d = devices.find(x => x.id === Number(chk.dataset.id));
+      if (!d) return;
+      d.on = !d.on;
+      saveDevices(devices);
+      renderSecDevices();
+      updateSecStats();
+      addSecurityEvent(`${d.name} turned ${d.on ? 'ON' : 'OFF'}`, 'info');
+      renderLog();
+      showToast(`${d.name} ${d.on ? 'ON' : 'OFF'}`);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initNavbar();
+  initNotif();
+  devices = loadDevices();
+  loadLocks();
+  renderLocks();
+  renderSecDevices();
+  renderLog();
+  updateSecStats();
+});
+</script>
+</body>
+</html>
